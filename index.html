@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="description" content="ระบบแค็ตตาล็อกสินค้าชุมชน รวบรวมข้อมูลสินค้าท้องถิ่น หัตถศิลป์ และอาหารแปรรูป ติดต่อผู้ผลิตโดยตรง">
+  <meta name="theme-color" content="#1f6f43">
+  <title>แค็ตตาล็อกสินค้าชุมชน - ชุมชนสร้างสรรค์ ภูมิปัญญาไทย</title>
+
+  <!-- Google Fonts: Prompt & Sarabun for readable Thai typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Core Stylesheets (Vanilla CSS3) -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Mobile App Frame Shell -->
+  <div class="mobile-app-shell">
+
+    <!-- Top Application Header (ตามแบบจำลอง: เมนู ☰ | สินค้าชุมชน | ค้นหา 🔍) -->
+    <header class="app-header">
+      <button type="button" class="btn-hamburger" id="btn-open-drawer" aria-label="เปิดเมนูหลัก">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4A2411" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <a href="#/home" class="brand-center-title">
+        <span class="header-brand-text">สินค้าชุมชน</span>
+      </a>
+
+      <div class="header-actions">
+        <button type="button" class="btn-header-search" id="btn-header-search" aria-label="ค้นหาสินค้า">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A2411" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Dynamic Screen Content rendered by Vanilla JS Router -->
+    <main id="app-content">
+      <!-- Loaded dynamically: Screen 1 to 10 -->
+    </main>
+
+    <!-- Bottom Navigation Bar (Mobile-first Thumb Zone: หน้าแรก | หมวดหมู่ | ตะกร้า | บัญชี) -->
+    <nav class="bottom-nav" aria-label="แถบนำทางหลัก">
+      <a href="#/home" class="nav-item active" data-route="home">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        <span>หน้าแรก</span>
+      </a>
+
+      <a href="#/categories" class="nav-item" data-route="categories">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect width="8" height="8" x="3" y="3" rx="2"/><rect width="8" height="8" x="13" y="3" rx="2"/><rect width="8" height="8" x="3" y="13" rx="2"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg>
+        <span>หมวดหมู่</span>
+      </a>
+
+      <a href="#/cart" class="nav-item" data-route="cart" id="nav-cart-btn">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+        <span>ตะกร้า</span>
+      </a>
+
+      <a href="#/account" class="nav-item" data-route="account">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+        <span id="nav-account-label">บัญชี</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <!-- ============================================================
+       Modals for Prototype & Confirmations
+       ============================================================ -->
+
+  <!-- Modal 1: No-Backend Notice Modal (ปฏิบัติตามข้อกำหนดสำคัญ) -->
+  <div id="demo-notice-modal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <span id="demo-modal-badge" class="modal-badge">ข้อกำหนดโครงงาน</span>
+          <h3 id="demo-modal-title" class="modal-title">แจ้งเตือนสถานะการทำงาน</h3>
+        </div>
+        <button type="button" class="btn-icon modal-close-btn">&times;</button>
+      </div>
+      <div id="demo-modal-desc" class="modal-body">
+        <!-- Injected via validation.js -->
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary modal-close-btn">เข้าใจแล้ว</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Delete Confirmation Modal (ตามข้อเสนอแนะ Design.md 6.1) -->
+  <div id="delete-modal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">ยืนยันการลบสินค้า</h3>
+        <button type="button" class="btn-icon modal-close-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>คุณแน่ใจหรือไม่ว่าต้องการลบรายการสินค้านี้ออกจากระบบ?</p>
+        <p style="margin-top: 0.5rem; font-weight: 700; color: var(--danger);" id="delete-product-name"></p>
+        <div class="prototype-alert-box">
+          <span class="alert-icon">ℹ️</span>
+          <div>
+            <strong>ข้อสังเกต:</strong> การลบนี้จะลบออกจากหน่วยความจำชั่วคราวของเบราว์เซอร์เท่านั้น (ไม่มี Backend/Database จริง)
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary modal-close-btn">ยกเลิก</button>
+        <button type="button" id="btn-confirm-delete" class="btn btn-danger">ยืนยันการลบ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Prototype Info & Switcher Modal -->
+  <div id="demo-info-modal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">ข้อมูลโหมดสาธิต Frontend Prototype</h3>
+        <button type="button" class="btn-icon modal-close-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>ระบบนี้พัฒนาตามเอกสาร <strong>Requirements.md</strong> และ <strong>DESIGN.md</strong> โดยใช้เทคโนโลยี:</p>
+        <ul style="padding-left: 1.25rem; margin: 0.5rem 0;">
+          <li>HTML5 Semantic Elements</li>
+          <li>CSS3 (Mobile-First Responsive, CSS Variables)</li>
+          <li>Vanilla JavaScript (Hash-Router, Form Validation, Mock Store)</li>
+          <li><strong>ไม่มีการใช้ Framework, ไม่มี PHP, ไม่มี Database จริง</strong></li>
+        </ul>
+        <div class="prototype-alert-box">
+          <span class="alert-icon">⚠️</span>
+          <div>
+            <strong>ข้อกำหนดสำคัญ:</strong> ฟังก์ชันแบบฟอร์มและการจัดการข้อมูลจำลองขึ้นเพื่อการทดสอบในฝั่ง Frontend เท่านั้น ไม่มีการส่งข้อมูลจริงไปยังเซิร์ฟเวอร์
+          </div>
+        </div>
+        <p style="font-weight: 600; margin-top: 0.75rem;">สลับบทบาทการใช้งาน:</p>
+        <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem; flex-wrap: wrap;">
+          <button type="button" class="btn btn-sm btn-outline-primary modal-close-btn" onclick="AppEvents.switchUserRole('guest')">ผู้เข้าชมทั่วไป</button>
+          <button type="button" class="btn btn-sm btn-outline-primary modal-close-btn" onclick="AppEvents.switchUserRole('producer')">ผู้ผลิต (คุณสมศรี)</button>
+          <button type="button" class="btn btn-sm btn-outline-primary modal-close-btn" onclick="AppEvents.switchUserRole('admin')">ผู้ดูแลระบบ (Admin)</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary modal-close-btn">ปิดหน้าต่าง</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4: Cart / Inquiry Modal (ตามภาพจำลองตะกร้าสินค้า) -->
+  <div id="cart-inquiry-modal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">🛒 ตะกร้าสินค้าชุมชน (Cart Inquiry)</h3>
+        <button type="button" class="btn-icon modal-close-btn">&times;</button>
+      </div>
+      <div id="cart-inquiry-modal-body" class="modal-body">
+        <p><strong>ระบบแค็ตตาล็อกประชาสัมพันธ์สินค้าชุมชน</strong></p>
+        <div class="prototype-alert-box">
+          <span class="alert-icon">ℹ️</span>
+          <div>
+            <strong>ข้อกำหนดโครงงาน:</strong> ระบบนี้เน้นการประชาสัมพันธ์สินค้าและการติดต่อผู้ผลิตในชุมชนโดยตรง ไม่รองรับการชำระเงินออนไลน์หรือตัดบัตรเครดิต
+          </div>
+        </div>
+        <p class="small-text">หากสนใจสินค้า สามารถดูรายละเอียดและกดปุ่มโทรศัพท์หรือทักแชต (LINE / Facebook) เพื่อติดต่อช่างฝีมือได้ทันที</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary modal-close-btn">ปิด</button>
+        <a href="#/search" class="btn btn-primary modal-close-btn">ดูสินค้าทั้งหมด</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 5: คำสั่งซื้อของฉัน (Screen 8 Orders Modal) -->
+  <div id="account-orders-modal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">🛒 คำสั่งซื้อของฉัน</h3>
+        <button type="button" class="btn-icon modal-close-btn">&times;</button>
+      </div>
+      <div class="modal-body" id="account-orders-body">
+        <!-- Rendered via AppEvents.handleAccountMenuAction('orders') -->
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary modal-close-btn">ปิดหน้าต่าง</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 6: ที่อยู่จัดส่ง (Screen 8 Shipping Address Modal) -->
+  <div id="account-address-modal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">📍 ที่อยู่จัดส่งสินค้า</h3>
+        <button type="button" class="btn-icon modal-close-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="address-form-v2" action="php/form-handler.php" method="POST" onsubmit="AppEvents.handleAddressSubmit(event)" novalidate>
+          <input type="hidden" name="form_type" value="address">
+          <div class="form-group">
+            <label class="form-label" for="addr-fullname">ชื่อ-นามสกุล ผู้รับ *</label>
+            <input type="text" id="addr-fullname" name="fullname" class="form-input" value="รัตติกาล ไตรระเบียบ" required>
+            <span class="field-error" id="addr-fullname-error"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="addr-phone">เบอร์โทรศัพท์ติดต่อ *</label>
+            <input type="tel" id="addr-phone" name="phone" class="form-input" value="089-765-4321" required>
+            <span class="field-error" id="addr-phone-error"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="addr-detail">ที่อยู่จัดส่งโดยละเอียด *</label>
+            <textarea id="addr-detail" name="detail" class="form-textarea" rows="3" required>123/45 หมู่ 3 ต.ทะเลน้อย อ.ควนขนุน จ.พัทลุง 93150</textarea>
+            <span class="field-error" id="addr-detail-error"></span>
+          </div>
+          <div class="prototype-alert-box" style="margin: 0.85rem 0;">
+            <span class="alert-icon">ℹ️</span>
+            <div>
+              <strong>ข้อกำหนดโครงงาน:</strong> การบันทึกที่อยู่นี้เป็นการจำลอง Frontend Prototype ข้อมูลจะไม่ถูกส่งหรือบันทึกลงเซิร์ฟเวอร์ Backend จริง
+            </div>
+          </div>
+          <div style="display: flex; gap: 0.5rem; justify-content: flex-end; margin-top: 1rem;">
+            <button type="button" class="btn btn-outline-secondary modal-close-btn">ยกเลิก</button>
+            <button type="submit" class="btn btn-primary" style="background: linear-gradient(180deg, #E66820 0%, #DE6820 100%);">บันทึกที่อยู่</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 7: ศูนย์ช่วยเหลือ (Screen 8 Help Center Modal) -->
+  <div id="account-help-modal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">🎧 ศูนย์ช่วยเหลือและติดต่อชุมชน</h3>
+        <button type="button" class="btn-icon modal-close-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="background: #FFF9F3; border: 1px solid #F5DEC9; border-radius: 16px; padding: 1rem; margin-bottom: 1rem;">
+          <h4 style="font-size: 1rem; font-weight: 700; color: #4A2411; margin-bottom: 0.4rem;">ศูนย์ประสานงานเครือข่ายสินค้าชุมชน</h4>
+          <p style="font-size: 0.88rem; color: #6B4F3B; line-height: 1.5; margin-bottom: 0.75rem;">
+            ระบบแค็ตตาล็อกสินค้าชุมชนมุ่งเน้นการสนับสนุนผลิตภัณฑ์ท้องถิ่น เชื่อมโยงลูกค้ากับช่างฝีมือและกลุ่มวิสาหกิจชุมชนโดยตรง
+          </p>
+          <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+            <a href="tel:0812345678" class="btn btn-primary btn-block" style="background: linear-gradient(180deg, #DE6820 0%, #C85814 100%);">
+              📞 สายด่วนชุมชน: 081-234-5678
+            </a>
+            <a href="https://line.me" target="_blank" rel="noopener" class="btn btn-outline-primary btn-block" style="border-color: #22c55e; color: #16a34a;">
+              💬 LINE Official: @community_craft
+            </a>
+          </div>
+        </div>
+        <div class="prototype-alert-box">
+          <span class="alert-icon">🕒</span>
+          <div>
+            <strong>เวลาทำการศูนย์ประสานงาน:</strong> วันจันทร์ - เสาร์ เวลา 08:30 - 17:00 น. (เว้นวันหยุดนักขัตฤกษ์)
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary modal-close-btn">ปิดหน้าต่าง</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 8: ตั้งค่าบัญชีผู้ใช้ (Screen 8 Settings Modal) -->
+  <div id="account-settings-modal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">⚙️ ตั้งค่าการใช้งาน</h3>
+        <button type="button" class="btn-icon modal-close-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="display: flex; flex-direction: column; gap: 1rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.65rem 0; border-bottom: 1px solid #F0DFCE;">
+            <div>
+              <div style="font-weight: 700; color: #2A1608;">แจ้งเตือนสินค้าชุมชนใหม่</div>
+              <div style="font-size: 0.8rem; color: #7A6658;">รับการแจ้งเตือนเมื่อมีของดีชุมชนเข้าใหม่</div>
+            </div>
+            <input type="checkbox" checked style="width: 22px; height: 22px; accent-color: #DE6820; cursor: pointer;">
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.65rem 0; border-bottom: 1px solid #F0DFCE;">
+            <div>
+              <div style="font-weight: 700; color: #2A1608;">โหมดสีถนอมสายตา</div>
+              <div style="font-size: 0.8rem; color: #7A6658;">ธีมโทนอบอุ่นละมุนตา (ครีมธรรมชาติ)</div>
+            </div>
+            <input type="checkbox" checked style="width: 22px; height: 22px; accent-color: #DE6820; cursor: pointer;">
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.65rem 0;">
+            <div>
+              <div style="font-weight: 700; color: #2A1608;">ภาษาแสดงผล</div>
+              <div style="font-size: 0.8rem; color: #7A6658;">ภาษาไทย (Thai - TH)</div>
+            </div>
+            <span style="font-size: 0.85rem; font-weight: 700; color: #DE6820;">ภาษาไทย</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary modal-close-btn">ตกลง</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 9: ยืนยันออกจากระบบ (Screen 8 Logout Confirmation) -->
+  <div id="account-logout-modal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">🚪 ยืนยันออกจากระบบ</h3>
+        <button type="button" class="btn-icon modal-close-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 1rem; color: #3D2214; margin-bottom: 0.5rem;">คุณต้องการออกจากระบบบัญชีผู้ใช้นี้ใช่หรือไม่?</p>
+        <p style="font-size: 0.88rem; color: #7A6658;">(เมื่อออกจากระบบ ท่านสามารถเข้าสู่ระบบใหม่ หรือสลับบทบาทเป็นผู้ผลิต/ผู้ดูแลได้ตลอดเวลา)</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary modal-close-btn">ยกเลิก</button>
+        <button type="button" class="btn btn-danger" onclick="AppEvents.confirmLogout()">ยืนยันออกจากระบบ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hamburger Side Drawer Overlay (เมนูหลักของระบบ) -->
+  <div id="side-drawer-overlay" class="side-drawer-overlay" role="dialog" aria-modal="true">
+    <div class="side-drawer">
+      <div class="drawer-header">
+        <div class="drawer-brand">
+          <div class="brand-icon-roof">
+            <svg viewBox="0 0 100 80" width="30" height="25" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 48 L50 14 L90 48" stroke="#4A2411" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="40" y="25" width="8" height="9" rx="1" fill="#E66820"/>
+              <rect x="52" y="25" width="8" height="9" rx="1" fill="#E66820"/>
+              <rect x="40" y="37" width="8" height="9" rx="1" fill="#E66820"/>
+              <rect x="52" y="37" width="8" height="9" rx="1" fill="#E66820"/>
+              <g transform="translate(68, 6)">
+                <path d="M4 22 C2 12 10 3 20 0 C21 10 16 20 4 22 Z" fill="#78B82A"/>
+                <path d="M10 18 C16 16 22 10 24 5 C22 11 18 17 6 22 Z" fill="#88C834"/>
+              </g>
+            </svg>
+          </div>
+          <div class="drawer-brand-text">
+            <span class="drawer-title">สินค้าชุมชน</span>
+            <span class="drawer-tagline">ของดีท้องถิ่น...สู่มือคุณ</span>
+          </div>
+        </div>
+        <button type="button" id="btn-close-drawer" class="drawer-close-btn" aria-label="ปิดเมนู">&times;</button>
+      </div>
+
+      <div class="drawer-body">
+        <ul class="drawer-nav-list">
+          <li>
+            <a href="#/home" class="drawer-link drawer-nav-item active">
+              <span class="drawer-icon">🏠</span> หน้าแรก (Home)
+            </a>
+          </li>
+          <li>
+            <a href="#/categories" class="drawer-link drawer-nav-item">
+              <span class="drawer-icon">🎁</span> หมวดหมู่สินค้าทั้งหมด
+            </a>
+          </li>
+          <li>
+            <a href="#/search?tag=featured" class="drawer-link drawer-nav-item">
+              <span class="drawer-icon">⭐</span> สินค้าแนะนำประจำสัปดาห์
+            </a>
+          </li>
+          <li>
+            <a href="#/search?sort=views" class="drawer-link drawer-nav-item">
+              <span class="drawer-icon">🔥</span> สินค้าขายดี / ยอดนิยม
+            </a>
+          </li>
+          <li>
+            <a href="#/search?tag=promo" class="drawer-link drawer-nav-item">
+              <span class="drawer-icon">❤️</span> สินค้าโปรโมชั่นชุมชน
+            </a>
+          </li>
+          <li>
+            <a href="#/search" class="drawer-link drawer-nav-item">
+              <span class="drawer-icon">🔍</span> ค้นหาและตัวกรองสินค้า
+            </a>
+          </li>
+          <li class="drawer-divider"></li>
+          <li>
+            <a href="#/account" class="drawer-link drawer-nav-item">
+              <span class="drawer-icon">👤</span> บัญชีผู้ใช้ (รัตติกาล ไตรระเบียบ)
+            </a>
+          </li>
+          <li>
+            <a href="#/login" class="drawer-link drawer-nav-item">
+              <span class="drawer-icon">🔑</span> เข้าสู่ระบบ / สลับบัญชี
+            </a>
+          </li>
+          <li>
+            <button type="button" class="drawer-link drawer-btn" onclick="document.getElementById('demo-info-modal').classList.add('is-visible'); document.getElementById('side-drawer-overlay').classList.remove('is-open');">
+              <span class="drawer-icon">⚙️</span> สลับบทบาททดสอบ (Demo Role)
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="drawer-footer">
+        <p class="drawer-disclaimer">
+          🌿 แค็ตตาล็อกสินค้าชุมชนไทย<br>
+          สนับสนุนกลุ่มวิสาหกิจและภูมิปัญญาท้องถิ่น
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Scripts (Pure Vanilla JS) -->
+  <script src="js/mock-data.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
